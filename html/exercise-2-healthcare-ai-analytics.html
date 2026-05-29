@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exercise 2 Healthcare Ai Analytics | Cortex Code SG Demo Kit</title>
+  <style>
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #1a1a2e;
+    background: #f8f9fc;
+    margin: 0;
+    padding: 0;
+}
+.nav {
+    background: #29b5e8;
+    padding: 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+    min-height: 48px;
+}
+.nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+.nav a:hover { background: rgba(255,255,255,0.2); }
+.nav .nav-brand {
+    font-weight: 700;
+    font-size: 14px;
+    margin-right: 12px;
+    color: #fff;
+}
+.container {
+    max-width: 900px;
+    margin: 32px auto;
+    padding: 0 24px 64px;
+}
+h1 { color: #0a2244; font-size: 2em; margin-bottom: 8px; }
+h2 { color: #0a2244; font-size: 1.4em; border-bottom: 2px solid #29b5e8; padding-bottom: 4px; margin-top: 40px; }
+h3 { color: #11547a; font-size: 1.1em; margin-top: 28px; }
+h4 { color: #11547a; margin-top: 20px; }
+a { color: #0070c0; }
+a:hover { color: #29b5e8; }
+code {
+    background: #eef2f7;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 0.9em;
+    font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+    color: #c7254e;
+}
+pre {
+    background: #0a2244;
+    color: #e8f4fd;
+    border-radius: 8px;
+    padding: 20px 24px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 16px 0;
+}
+pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+    font-size: inherit;
+}
+blockquote {
+    border-left: 4px solid #29b5e8;
+    background: #eef7fd;
+    margin: 16px 0;
+    padding: 12px 20px;
+    border-radius: 0 6px 6px 0;
+    color: #11547a;
+    font-style: italic;
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 16px 0;
+    font-size: 14px;
+}
+th {
+    background: #0a2244;
+    color: #fff;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+}
+td {
+    padding: 9px 14px;
+    border-bottom: 1px solid #dde3ed;
+}
+tr:nth-child(even) td { background: #f4f7fb; }
+strong { color: #0a2244; }
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: none; border-top: 2px solid #dde3ed; margin: 32px 0; }
+.copy-btn {
+    display: block;
+    margin: -12px 0 8px auto;
+    background: #29b5e8;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+}
+.copy-btn:hover { background: #1a9fd4; }
+</style>
+</head>
+<body>
+<nav class="nav"><span class="nav-brand">Cortex Code — SG Demo Kit</span><a href="README.html">Overview</a><a href="exercise-1-getting-started.html">Exercise 1: Setup</a><a href="exercise-2-healthcare-ai-analytics.html">Exercise 2: Healthcare AI</a><a href="exercise-3-public-sector-document-intelligence.html">Exercise 3: Public Sector AI</a><a href="../presenter-guide.html">Presenter Guide</a></nav>
+<div class="container">
+<h1 id="ai-over-governed-clinical-data">AI Over Governed Clinical Data</h1>
+<h2 id="healthcare-from-patient-records-to-live-risk-intelligence">Healthcare: From Patient Records to Live Risk Intelligence</h2>
+<p><strong>Time:</strong> 25 minutes | <strong>Demo style:</strong> Presenter-led
+<strong>Tool:</strong> Cortex Code in Snowsight — conversational AI directly on your governed data
+<strong>Data:</strong> <code>SG_DEMO.HEALTH</code> — 10 patients, 6 clinical notes, 20 lab results</p>
+<hr />
+<h2 id="the-setup">The Setup</h2>
+<blockquote>
+<p>"Every hospital in Singapore runs the same morning ritual. Ward doctors review 15-20 patient charts before 8am. Each chart is 400 words of dense medical text — history, examination, investigation results, treatment plan, all in one block. Lab results come back flagged H or L with no context. Discharge summaries get written from scratch, 20-30 minutes each. I'm going to show you what happens when you just... ask for what you need."</p>
+</blockquote>
+<hr />
+<h2 id="prompt-1-orient-the-audience">Prompt 1: Orient the Audience</h2>
+<p><strong>Say this:</strong> <em>"Let me just ask what's here."</em></p>
+<p><strong>Type into Cortex Code:</strong></p>
+<button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>What patients do we have in SG_DEMO.HEALTH? Show me each 
+patient's name, hospital, and the first 150 characters of 
+their clinical note so I can see what we're working with.
+</code></pre>
+<p><strong>Point out:</strong>
+- Cortex Code figured out the schema, wrote the SQL, ran it — you typed zero SQL
+- The notes preview cuts off — "The full notes are 3-4 times longer. This is what a ward doctor reads for every patient, every morning."
+- Note the mix of hospitals: Changi General, SGH, NUH, Tan Tock Seng — "the restructured hospital network, all in one place"</p>
+<hr />
+<h2 id="prompt-2-ai-ward-handover-summaries">Prompt 2: AI Ward Handover Summaries</h2>
+<p><strong>Say this:</strong> <em>"15-20 of these notes before morning rounds. Let's fix that."</em></p>
+<p><strong>Type into Cortex Code:</strong></p>
+<button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>Summarise every patient's clinical note in SG_DEMO.HEALTH.CLINICAL_NOTES 
+into exactly 3 sentences for a morning ward handover:
+  - What brought them in and their key diagnoses
+  - The most significant finding from today's review
+  - The immediate action plan and next steps
+
+Show patient name, department, and summary as a clean table. 
+Be specific — include values, drug names, and referrals.
+</code></pre>
+<p><strong>Point out:</strong>
+- Runs across all 6 patients in one go
+- Read out <strong>Tan Wei Ming's</strong> summary aloud — the AI correctly pulls out the HbA1c of 9.2%, the CKD progression, the new Ozempic prescription, and the nephrology referral from a 400-word note
+- Read out <strong>Rajesh's</strong> — it captures the decompensated heart failure admission, the LVEF dropping to 25%, and the daily weight monitoring instruction
+- "Morning handover prep just went from 45 minutes of reading to a 60-second scan. The original note is still there for clinical accuracy — you're adding a layer, not replacing anything."</p>
+<hr />
+<h2 id="prompt-3-build-a-patient-risk-dashboard">Prompt 3: Build a Patient Risk Dashboard</h2>
+<p><strong>Say this:</strong> <em>"Now let's make this something a ward manager would actually open every morning."</em></p>
+<p><strong>Type into Cortex Code:</strong></p>
+<button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>Build a Streamlit app that shows a patient risk dashboard for 
+SG_DEMO.HEALTH. For each patient display:
+
+- Name, hospital, and department as a header
+- A one-line AI clinical summary
+- Their abnormal lab results as coloured badges — 
+  red for results flagged H (high), blue for L (low), 
+  grey for normal results
+- Current medications listed underneath
+
+Use a two-column card layout, one card per patient. 
+Give it a clean clinical look — white cards, subtle borders.
+</code></pre>
+<p><strong>What to do:</strong> Run the app in Snowsight. Let it render. Walk around the room for a moment while it loads — give the reveal a beat.</p>
+<p><strong>Point out:</strong>
+- "This is a working application. Built from a description typed in plain English."
+- Hover over Rajesh's card — red badges for NT-proBNP 8,450, Troponin 45, Sodium 131 — "every critical value, immediately visible, no chart-digging required"
+- Hover over Tan Wei Ming — eGFR 32 in red, ACR 285 in red — "two values that together mean his kidneys are deteriorating faster than expected. The AI flagged it. The badge is red."
+- "A ward manager opens this at 7:50am. They see Rajesh and Tan Wei Ming are red before they've read a single word. They know exactly where to start."</p>
+<p><strong>For Health Promotion Board attendees:</strong></p>
+<blockquote>
+<p>"HPB's use case is population health — swap patient cards for community health segments and the same capability applies. Red doesn't mean a lab flag, it means a cohort at risk."</p>
+</blockquote>
+<hr />
+<h2 id="prompt-4-build-and-deploy-a-snowflake-intelligence-agent">Prompt 4: Build and Deploy a Snowflake Intelligence Agent</h2>
+<p><strong>Say this:</strong> <em>"Dashboards are great for ward managers. But what if any clinician could just ask a question — in plain English — and get an answer from both the structured data and the clinical notes? Let's build that."</em></p>
+<p><strong>Type into Cortex Code:</strong></p>
+<button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>Build a Snowflake Intelligence agent for clinical data in SG_DEMO.HEALTH. 
+It needs two capabilities:
+
+1. A semantic view on the structured tables (PATIENTS, LAB_RESULTS, 
+   MEDICATIONS) so clinicians can ask questions like "which patients 
+   have HbA1c above 9?" or "what medications is Rajesh on?"
+
+2. A Cortex Search service on CLINICAL_NOTES.CLINICAL_NOTE so clinicians 
+   can ask unstructured questions like "which patients have kidney 
+   problems?" or "who was referred to nephrology?"
+
+Then create a Cortex Agent that combines both tools with these instructions:
+- You are a clinical decision support assistant for Singapore public hospitals
+- Use the structured data tool for questions about lab values, medications, 
+  demographics, and specific measurements
+- Use the search tool for questions about diagnoses, symptoms, referrals, 
+  treatment plans, and clinical context
+- Always cite the patient name and source when answering
+- Never provide treatment recommendations — only surface existing data
+
+Deploy the agent to Snowflake Intelligence so clinicians can access it from the chat interface.
+</code></pre>
+<p><strong>What to do:</strong> Let Cortex Code create the semantic view, the Cortex Search service, and the agent. Once deployed, switch to the Snowflake Intelligence UI and demonstrate it live.</p>
+<p><strong>Test questions to ask the agent in Snowflake Intelligence:</strong>
+- "Which patients have abnormal kidney function?"
+- "What medications is Tan Wei Ming currently on and why?"
+- "Show me all patients with HbA1c above 8%"
+- "Who has been referred for urgent specialist review?"</p>
+<p><strong>Point out:</strong>
+- The agent chose the right tool for each question — structured query for lab values, search for clinical context
+- It cites the source: the patient name, the note, the specific value
+- "This is the same governed data. Same role-based access. Same audit trail. But now any authorised clinician can query it conversationally — no SQL, no dashboard navigation, no waiting for a data team."
+- "The semantic view defines what 'abnormal kidney function' means in terms of actual eGFR thresholds and ACR values. The search service finds mentions of kidney problems in free text. The agent decides which tool to use based on the question."</p>
+<p><strong>For the audience:</strong></p>
+<blockquote>
+<p>"This is the full picture. Structured data plus unstructured clinical notes, unified through one conversational interface, governed by Snowflake's security model. A clinician logs in, asks a question, gets a trustworthy answer with citations. That's Snowflake Intelligence."</p>
+</blockquote>
+<hr />
+<h2 id="the-close">The Close</h2>
+<blockquote>
+<p>"Four prompts. Plain English. We went from raw clinical notes to a working ward dashboard to a conversational AI agent that any clinician can use. No SQL. No data engineering project. No separate AI tool — this runs inside Snowflake, where the data already lives, with the governance and audit trail that healthcare data requires."</p>
+</blockquote>
+<hr />
+<p><em>Next: <a href="exercise-3-public-sector-document-intelligence.html">Exercise 3 — Public Sector Document Intelligence</a></em></p>
+</div>
+<script>
+function copyCode(btn) {
+    const pre = btn.nextElementSibling;
+    navigator.clipboard.writeText(pre.innerText).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = 'Copy', 1500);
+    });
+}
+</script>
+</body>
+</html>

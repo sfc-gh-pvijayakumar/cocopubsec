@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exercise 3 Public Sector Document Intelligence | Cortex Code SG Demo Kit</title>
+  <style>
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #1a1a2e;
+    background: #f8f9fc;
+    margin: 0;
+    padding: 0;
+}
+.nav {
+    background: #29b5e8;
+    padding: 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+    min-height: 48px;
+}
+.nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+.nav a:hover { background: rgba(255,255,255,0.2); }
+.nav .nav-brand {
+    font-weight: 700;
+    font-size: 14px;
+    margin-right: 12px;
+    color: #fff;
+}
+.container {
+    max-width: 900px;
+    margin: 32px auto;
+    padding: 0 24px 64px;
+}
+h1 { color: #0a2244; font-size: 2em; margin-bottom: 8px; }
+h2 { color: #0a2244; font-size: 1.4em; border-bottom: 2px solid #29b5e8; padding-bottom: 4px; margin-top: 40px; }
+h3 { color: #11547a; font-size: 1.1em; margin-top: 28px; }
+h4 { color: #11547a; margin-top: 20px; }
+a { color: #0070c0; }
+a:hover { color: #29b5e8; }
+code {
+    background: #eef2f7;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 0.9em;
+    font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+    color: #c7254e;
+}
+pre {
+    background: #0a2244;
+    color: #e8f4fd;
+    border-radius: 8px;
+    padding: 20px 24px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 16px 0;
+}
+pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+    font-size: inherit;
+}
+blockquote {
+    border-left: 4px solid #29b5e8;
+    background: #eef7fd;
+    margin: 16px 0;
+    padding: 12px 20px;
+    border-radius: 0 6px 6px 0;
+    color: #11547a;
+    font-style: italic;
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 16px 0;
+    font-size: 14px;
+}
+th {
+    background: #0a2244;
+    color: #fff;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+}
+td {
+    padding: 9px 14px;
+    border-bottom: 1px solid #dde3ed;
+}
+tr:nth-child(even) td { background: #f4f7fb; }
+strong { color: #0a2244; }
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: none; border-top: 2px solid #dde3ed; margin: 32px 0; }
+.copy-btn {
+    display: block;
+    margin: -12px 0 8px auto;
+    background: #29b5e8;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+}
+.copy-btn:hover { background: #1a9fd4; }
+</style>
+</head>
+<body>
+<nav class="nav"><span class="nav-brand">Cortex Code — SG Demo Kit</span><a href="README.html">Overview</a><a href="exercise-1-getting-started.html">Exercise 1: Setup</a><a href="exercise-2-healthcare-ai-analytics.html">Exercise 2: Healthcare AI</a><a href="exercise-3-public-sector-document-intelligence.html">Exercise 3: Public Sector AI</a><a href="../presenter-guide.html">Presenter Guide</a></nav>
+<div class="container">
+<h1 id="ai-over-governed-case-data">AI Over Governed Case Data</h1>
+<h2 id="public-sector-from-citizen-submissions-to-live-triage-intelligence">Public Sector: From Citizen Submissions to Live Triage Intelligence</h2>
+<p><strong>Time:</strong> 20 minutes | <strong>Demo style:</strong> Presenter-led
+<strong>Tool:</strong> Cortex Code in Snowsight — conversational AI directly on your governed data
+<strong>Data:</strong> <code>SG_DEMO.PUBLIC_SECTOR</code> — 6 citizen cases across MSF, ICA, IRAS, LTA, PUB</p>
+<hr />
+<h2 id="the-setup">The Setup</h2>
+<blockquote>
+<p>"Same tool. Different domain. I haven't changed anything — same database, same Cortex Code session. What we showed you in healthcare works identically here."</p>
+<p>"Every agency in this room handles citizen submissions — ComCare applications, work pass appeals, tax disputes, traffic incidents, infrastructure emergencies. The citizen describes their situation in a paragraph. The case officer reads it, manually extracts the key fields, decides which team gets it, and writes an acknowledgement. Watch what happens when you just describe what you want instead."</p>
+</blockquote>
+<hr />
+<h2 id="prompt-1-show-the-inbox">Prompt 1: Show the Inbox</h2>
+<p><strong>Say this:</strong> <em>"Let me pull up the case inbox."</em></p>
+<p><strong>Type into Cortex Code:</strong></p>
+<button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>Show me the citizen cases in SG_DEMO.PUBLIC_SECTOR.CITIZEN_CASES — 
+agency, case type, applicant name, priority, status, and the first 
+300 characters of each case description.
+</code></pre>
+<p><strong>Point out:</strong>
+- Cases across MSF, ICA, IRAS, LTA, PUB — "every agency in this room"
+- One CRITICAL (PUB), one URGENT (MSF) — "but right now those are manually assigned fields, someone read the whole thing and typed that in"
+- The description cuts off — "the full submissions are 3 to 5 times longer"</p>
+<p><strong>Then show one in full:</strong></p>
+<button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>Show me the complete case description for the MSF case 
+submitted by Hamidah binte Othman.
+</code></pre>
+<blockquote>
+<p>"400 words. Single mother, three children, one with autism, just retrenched, three months of rental arrears, unpaid maintenance, food insecurity — all of this buried in narrative prose. A case officer reads this, manually types: applicant name, NRIC, what's requested, urgency level. Then writes an acknowledgement. Multiply this by 50 a day."</p>
+</blockquote>
+<hr />
+<h2 id="prompt-2-structure-the-unstructured">Prompt 2: Structure the Unstructured</h2>
+<p><strong>Say this:</strong> <em>"Let's extract what matters."</em></p>
+<p><strong>Type into Cortex Code:</strong></p>
+<button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>Each case description in SG_DEMO.PUBLIC_SECTOR.CITIZEN_CASES is a wall 
+of unstructured text. For every case pull out:
+
+  - Applicant name and NRIC or UEN
+  - Primary request in one sentence
+  - Secondary requests as a list
+  - The 3 most important facts from the submission
+  - Urgency: CRITICAL, HIGH, MEDIUM, or LOW
+
+Show as a clean table, one row per case.
+</code></pre>
+<p><strong>Point out:</strong>
+- For <strong>Hamidah (MSF)</strong>: primary request correctly identified as emergency financial assistance, secondary requests (food bank, legal aid, educational costs) correctly listed, urgency HIGH — "not a keyword match, the AI read the whole thing and understood the situation"
+- For <strong>TechAxis / ICA (EP appeal)</strong>: UEN extracted, EP reference number extracted, rejection reason and counter-arguments both captured — "all from one paragraph"
+- For <strong>Ng Beng Huat (IRAS)</strong>: the AI identifies this specifically as a tax exemption claim and flags the legislation cited (Section 13(1)(l)) and the employer IR8A error as the root cause — "that requires understanding tax law context, not just pattern matching"</p>
+<blockquote>
+<p>"For any agency in this room — this is your intake process. AI reads it, structures it, and hands a brief to the case officer. They start from structured information, not from page 1 of a 400-word narrative."</p>
+</blockquote>
+<hr />
+<h2 id="prompt-3-build-a-live-triage-dashboard">Prompt 3: Build a Live Triage Dashboard</h2>
+<p><strong>Say this:</strong> <em>"Now let's build something the team lead actually opens on Monday morning."</em></p>
+<p><strong>Type into Cortex Code:</strong></p>
+<button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>Build a Streamlit app that's a case triage dashboard for 
+SG_DEMO.PUBLIC_SECTOR.CITIZEN_CASES.
+
+At the top: a donut chart showing the breakdown of cases 
+by urgency (CRITICAL, HIGH, MEDIUM, LOW) — derive the urgency 
+from each case description using Cortex AI.
+
+Below: a colour-coded case table showing each case as a row with:
+  - Case reference and agency
+  - Applicant name  
+  - AI-determined urgency with colour coding 
+    (red = CRITICAL, orange = HIGH, yellow = MEDIUM, green = LOW)
+  - Primary request in one sentence
+  - Recommended first action
+
+Make it look like something a real case management supervisor 
+would use to start their morning.
+</code></pre>
+<p><strong>What to do:</strong> Let it build. Let it render. Give it a moment.</p>
+<p><strong>Point out:</strong>
+- "A working case management interface. From one paragraph of instructions."
+- The donut chart shows the urgency split at a glance — "before a supervisor has read a single submission, they can see there's one CRITICAL case that needs immediate action"
+- Red row: the PUB water emergency — "a dialysis patient, stranded elderly residents, flooding — the AI read that and flagged CRITICAL immediately"
+- Red row: the MSF elder abuse case — "bruising, financial exploitation, elderly person with no family support — the AI recommended SPF, AIC, and legal aid involvement without being told which agencies handle elder abuse"
+- "Compare this to a case officer starting their Monday morning with an inbox of 50 unread submissions. One view, every case classified, the urgent ones at the top."</p>
+<p><strong>For MSF attendees (Pinetree project):</strong></p>
+<blockquote>
+<p>"The elder abuse case — the AI independently surfaced the need for SPF and AIC referral from the description alone. That's a senior social worker's assessment, done at intake."</p>
+</blockquote>
+<p><strong>For ICA / MHA attendees:</strong></p>
+<blockquote>
+<p>"For work pass appeals and home affairs cases, this is your intake triage. The reviewer gets a structured brief before they open the submission."</p>
+</blockquote>
+<hr />
+<h2 id="prompt-4-generate-the-responses">Prompt 4: Generate the Responses</h2>
+<p><strong>Say this:</strong> <em>"Last one. Every case needs an acknowledgement before close of business."</em></p>
+<p><strong>Type into Cortex Code:</strong></p>
+<button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>Draft professional acknowledgement letters for the two 
+most urgent cases. Each letter should:
+
+  - Address the applicant by name
+  - Confirm receipt with the case reference number
+  - Summarise in 1-2 sentences what was received
+  - Explain next steps and expected response timeline
+  - Provide a contact number for follow-up
+  - Match the tone and formality of Singapore government correspondence
+</code></pre>
+<p><strong>Point out:</strong>
+- Two letters, agency-appropriate in tone — the PUB letter is urgent and operational, the MSF letter is careful, empathetic, and references escalated inter-agency handling
+- "This is a first draft. The case officer reviews in 60 seconds, adjusts one line, sends. They're not starting from a blank page."</p>
+<p><strong>Then show one more:</strong></p>
+<button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>Now draft the acknowledgement for the IRAS tax appeal 
+from Ng Beng Huat.
+</code></pre>
+<blockquote>
+<p>"Different agency, completely different tone — formal, technical, references the NOA, quotes the review timeline. The AI adapted. That's not a template, that's contextual understanding."</p>
+</blockquote>
+<hr />
+<h2 id="the-full-picture">The Full Picture</h2>
+<p><strong>Say this:</strong> <em>"Let me show you end to end in one ask."</em></p>
+<p><strong>Type into Cortex Code:</strong></p>
+<button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>Give me a morning briefing view of all cases in 
+SG_DEMO.PUBLIC_SECTOR.CITIZEN_CASES:
+
+  - Case reference and agency  
+  - Applicant name
+  - AI urgency from the case description
+  - Primary request in one sentence
+  - Recommended first action
+
+Sort by urgency — CRITICAL first.
+</code></pre>
+<blockquote>
+<p>"That's your 8am briefing. Every case your team received, pre-read, classified, and action-recommended. The case officers open their queue and start working, not reading."</p>
+</blockquote>
+<hr />
+<h2 id="the-close">The Close</h2>
+<blockquote>
+<p>"Healthcare. Public sector. Two completely different domains, four prompts each, the same tool. The data never moved — it stayed in Snowflake, governed, auditable, in your cloud region."</p>
+<p>"For every person in this room: your accounts have unstructured text. Clinical notes, case files, permit applications, incident reports. The only thing separating your clients from what you've just seen is a Snowflake account and a conversation."</p>
+</blockquote>
+<hr />
+<p><em>Back to: <a href="README.html">README — Demo Kit Overview</a></em></p>
+</div>
+<script>
+function copyCode(btn) {
+    const pre = btn.nextElementSibling;
+    navigator.clipboard.writeText(pre.innerText).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = 'Copy', 1500);
+    });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview | Cortex Code SG Demo Kit</title>
+  <style>
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #1a1a2e;
+    background: #f8f9fc;
+    margin: 0;
+    padding: 0;
+}
+.nav {
+    background: #29b5e8;
+    padding: 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+    min-height: 48px;
+}
+.nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+.nav a:hover { background: rgba(255,255,255,0.2); }
+.nav .nav-brand {
+    font-weight: 700;
+    font-size: 14px;
+    margin-right: 12px;
+    color: #fff;
+}
+.container {
+    max-width: 900px;
+    margin: 32px auto;
+    padding: 0 24px 64px;
+}
+h1 { color: #0a2244; font-size: 2em; margin-bottom: 8px; }
+h2 { color: #0a2244; font-size: 1.4em; border-bottom: 2px solid #29b5e8; padding-bottom: 4px; margin-top: 40px; }
+h3 { color: #11547a; font-size: 1.1em; margin-top: 28px; }
+h4 { color: #11547a; margin-top: 20px; }
+a { color: #0070c0; }
+a:hover { color: #29b5e8; }
+code {
+    background: #eef2f7;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 0.9em;
+    font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+    color: #c7254e;
+}
+pre {
+    background: #0a2244;
+    color: #e8f4fd;
+    border-radius: 8px;
+    padding: 20px 24px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 16px 0;
+}
+pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+    font-size: inherit;
+}
+blockquote {
+    border-left: 4px solid #29b5e8;
+    background: #eef7fd;
+    margin: 16px 0;
+    padding: 12px 20px;
+    border-radius: 0 6px 6px 0;
+    color: #11547a;
+    font-style: italic;
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 16px 0;
+    font-size: 14px;
+}
+th {
+    background: #0a2244;
+    color: #fff;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+}
+td {
+    padding: 9px 14px;
+    border-bottom: 1px solid #dde3ed;
+}
+tr:nth-child(even) td { background: #f4f7fb; }
+strong { color: #0a2244; }
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: none; border-top: 2px solid #dde3ed; margin: 32px 0; }
+.copy-btn {
+    display: block;
+    margin: -12px 0 8px auto;
+    background: #29b5e8;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+}
+.copy-btn:hover { background: #1a9fd4; }
+</style>
+</head>
+<body>
+<nav class="nav"><span class="nav-brand">Cortex Code — SG Demo Kit</span><a href="README.html">Overview</a><a href="exercise-1-getting-started.html">Exercise 1: Setup</a><a href="exercise-2-healthcare-ai-analytics.html">Exercise 2: Healthcare AI</a><a href="exercise-3-public-sector-document-intelligence.html">Exercise 3: Public Sector AI</a><a href="../presenter-guide.html">Presenter Guide</a></nav>
+<div class="container">
+<h1 id="cortex-code-demo-kit">Cortex Code Demo Kit</h1>
+<h2 id="singapore-healthcare-public-sector-ai">Singapore Healthcare &amp; Public Sector AI</h2>
+<h3 id="prepared-for-accenture-singapore-may-2026">Prepared for Accenture Singapore — May 2026</h3>
+<hr />
+<h2 id="what-is-this-kit">What Is This Kit?</h2>
+<p>This is a <strong>ready-to-run AI demo kit</strong> for Snowflake Cortex AI. It is designed to be delivered as a <strong>presenter-led demonstration</strong> — the presenter runs all queries live in Snowsight while participants observe.</p>
+<p><strong>After today's session, take this kit with you.</strong> Run it for your own clients. Everything is self-contained — no external data, no configuration, no dependencies outside Snowflake.</p>
+<hr />
+<h2 id="what-youll-demo">What You'll Demo</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Demo</th>
+<th>Value</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td>Demo environment setup</td>
+<td>Governed data loaded, ready to query</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>Demo 1</td>
+<td>AI Over Governed Clinical Data</td>
+<td>Patient records → risk dashboard, AI summaries, talk to your data</td>
+<td>25 min</td>
+</tr>
+<tr>
+<td>Demo 2</td>
+<td>AI Over Governed Case Data</td>
+<td>Citizen submissions → triage dashboard, structured briefs, draft responses</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td>Wrap</td>
+<td>Q&amp;A</td>
+<td></td>
+<td>5 min</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>Snowflake account with Cortex AI enabled (AWS ap-southeast-1 or any supported region)</li>
+<li>Warehouse at MEDIUM size or larger</li>
+<li><code>CREATE DATABASE</code> privilege (SYSADMIN or ACCOUNTADMIN role)</li>
+<li>Cortex Code open in a Snowsight worksheet</li>
+</ul>
+<hr />
+<h2 id="running-the-demo">Running the Demo</h2>
+<h3 id="step-1-set-up-the-demo-data-run-once">Step 1 — Set up the demo data (run once)</h3>
+<p>Open <code>exercises/exercise-1-getting-started.md</code> and run the SQL blocks in order. This creates the <code>SG_DEMO</code> database with all tables and data. Takes about 2 minutes.</p>
+<h3 id="step-2-run-demo-1-healthcare">Step 2 — Run Demo 1: Healthcare</h3>
+<p>Open <code>exercises/exercise-2-healthcare-ai-analytics.md</code>. Each task has a SQL block to copy-paste into a Snowsight worksheet. Run in sequence and walk the audience through the AI outputs.</p>
+<h3 id="step-3-run-demo-2-public-sector">Step 3 — Run Demo 2: Public Sector</h3>
+<p>Open <code>exercises/exercise-3-public-sector-document-intelligence.md</code>. Same pattern.</p>
+<h3 id="to-reset-and-run-again">To reset and run again</h3>
+<p>Re-run Exercise 1 — it uses <code>CREATE OR REPLACE</code>, so it resets everything cleanly in about 2 minutes.</p>
+<hr />
+<h2 id="customising-for-your-client">Customising for Your Client</h2>
+<table>
+<thead>
+<tr>
+<th>To customise...</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agency / hospital names</td>
+<td>Update <code>REGISTERED_AT</code> and <code>AGENCY</code> values in Exercise 1 SQL</td>
+</tr>
+<tr>
+<td>Add more cases</td>
+<td>Append rows to the INSERT statements in Exercise 1</td>
+</tr>
+<tr>
+<td>Change the AI model</td>
+<td>Replace <code>'llama3.1-70b'</code> with <code>'mistral-large2'</code> or <code>'claude-3-5-sonnet'</code></td>
+</tr>
+<tr>
+<td>Deeper on one use case</td>
+<td>Add more SQL tasks to Exercise 2 or 3</td>
+</tr>
+<tr>
+<td>Different vertical</td>
+<td>Re-use the Exercise 1 pattern to generate new domain data</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="file-structure">File Structure</h2>
+<button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>cortex-code-enablement-accenture-SG/
+├── README.md                                                 ← You are here
+├── presenter-guide.md                                        ← Talking points, timing, Q&amp;A
+├── presenter-guide.html                                      ← Web version of presenter guide
+├── exercises/
+│   ├── exercise-1-getting-started.md                        ← Data setup (run once)
+│   ├── exercise-2-healthcare-ai-analytics.md                ← Healthcare AI demo
+│   └── exercise-3-public-sector-document-intelligence.md   ← Public sector AI demo
+└── html/
+    ├── README.html
+    ├── exercise-1-getting-started.html
+    ├── exercise-2-healthcare-ai-analytics.html
+    └── exercise-3-public-sector-document-intelligence.html
+</code></pre>
+<hr />
+<h2 id="the-demo-data">The Demo Data</h2>
+<p>This kit uses <strong>fictional</strong> Singapore-themed data that mirrors real agency scenarios:</p>
+<table>
+<thead>
+<tr>
+<th>Demo</th>
+<th>Fictional Context</th>
+<th>Real-world Parallels</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Healthcare</td>
+<td>SingCare Health Network — restructured hospital + polyclinic data</td>
+<td>SingHealth, NUHS, NHG, MOH</td>
+</tr>
+<tr>
+<td>Public Sector</td>
+<td>OneGov Services — multi-agency case management platform</td>
+<td>ICA, MSF, IRAS, LTA, PUB, MHA</td>
+</tr>
+</tbody>
+</table>
+<p>Data is deliberately long, complex, and unstructured — so the AI transformation is immediately obvious to any audience.</p>
+<hr />
+<h2 id="the-key-message">The Key Message</h2>
+<blockquote>
+<p><strong>"Your staff spend hours reading, summarising, and routing documents. Snowflake Cortex AI does this in seconds — governed, auditable, without moving data outside Snowflake."</strong></p>
+</blockquote>
+<hr />
+<h2 id="after-this-session">After This Session</h2>
+<ul>
+<li>Share the zip file with colleagues — anyone can run this kit</li>
+<li>HTML versions in <code>html/</code> open in any browser without Cortex Code</li>
+<li>To present slides: open <code>Cortex_Code_Enablement_Accenture_SG.pptx</code></li>
+</ul>
+</div>
+<script>
+function copyCode(btn) {
+    const pre = btn.nextElementSibling;
+    navigator.clipboard.writeText(pre.innerText).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = 'Copy', 1500);
+    });
+}
+</script>
+</body>
+</html>
